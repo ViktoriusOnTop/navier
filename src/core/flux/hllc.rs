@@ -1,3 +1,6 @@
+use std::os::linux::raw::stat;
+
+//based on https://arxiv.org/pdf/2106.10294
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Conservative{
     pub rho: f64,
@@ -59,6 +62,41 @@ impl Primitive{
     //
     //     let hl = (u_l.energy + left.p) / left.rho;
     //     let hr = (u_l.energy + right.p) / right.rho;
-    //     let roe_h = (sqrt_rho_l)
-    // }
+    //     let roe_h = (sqrt_rho_l * hl  + sqrt_rho_r * hr  ) * inv_denom;
+    //     let roe_gamma = 0.5 * (left.gamma + right.gamma);
+    //     let roe_ke = 0.5 * (roe_u[0] * roe_u[0 + roe_u[1] * roe_u[1] + roe_u[2] * roe_u[2]);
+    //     let roe_a = ((roe_gamma - 1.0) * (roe_h - roe_ke).max(1e-12)).sqrt();
+    //
+    //     let s_l = (vn_l - left.a).min(roe_vn - roe_a);
+    //     let s_r = (vn_r + right.a).max(roe_vn + roe_a);
+    //
+    //     if 0.0 <= s_l {
+    //         return left.physical_flux(&u_l, n)
+    //     }
+    //
+    //     if 0.0 >= s_r {
+    //         return right.physical_flux(&u_r, n)
+    //     }
+    //
+    //     let lhs_num = right.p - left.p + left.rho * vn_l * (s_l - vn_l) - right.rho * vn_r * (s_r - vn_r);
+    //     let lhs_den = left.rho * (s_l - vn_l) - right.rho * (s_r - vn_r);
+    //     let s_star = lhs_num / lhs_den;
+    //
+    //     let star_flux = |state: &Primitive, u_k: &Conservative, vn_k: f64, s_k: f64| -> Conservative{
+    //         let f_k = state.physical_flux(&u_k, n);
+    //         let factor = state.rho * (s_k - vn_k)/(s_k - s_star);
+    //         let dv = s_star - vn_k;
+    //
+    //         let u_star = Conservative{
+    //             rho: factor,
+    //             rho_u: [
+    //                 factor * (state.u[0] + dv * n[0]),
+    //                 factor * (state.u[1] + dv * n[1]),
+    //                 factor * (state.u[2] + dv * n[2]),
+    //             ],
+    //             energy: factor * ((u_k.energy/state.rho)+dv*(s_star + state.p/(state.rho*(s_k-vn_k)))),
+    //         };
+    //
+    //     }
+    }
 }
