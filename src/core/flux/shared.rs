@@ -108,3 +108,43 @@ impl std::ops::Sub for Conservative{
         }
     }
 }
+
+impl std::ops::Mul<f64> for Conservative{
+    type Output = Self;
+    #[inline]
+    fn mul(self, rhs: f64) -> Self {
+        Self {
+            rho: self.rho * rhs,
+            rho_u: [
+                self.rho_u[0] * rhs,
+                self.rho_u[1] * rhs,
+                self.rho_u[2] * rhs,
+            ],
+            energy: self.energy * rhs,
+        }
+    }
+}
+
+impl std::ops::Div<f64> for Conservative {
+    type Output = Self;
+    #[inline]
+    fn div(self, rhs: f64) -> Self {
+        Self{
+            rho: self.rho / rhs,
+            rho_u: [
+                self.rho_u[0] / rhs,
+                self.rho_u[1] / rhs,
+                self.rho_u[2] / rhs,
+            ],
+            energy: self.energy / rhs,
+        }
+    }
+}
+
+impl std::ops::Mul<Conservative> for f64{
+    type Output = Conservative;
+    #[inline]
+    fn mul(self, rhs: Conservative) -> Conservative {
+        rhs * self
+    }
+}
